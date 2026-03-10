@@ -1,0 +1,28 @@
+﻿@model Zapatilla
+
+<h1 style="color:blueviolet">Detalles de la Zapatilla</h1>
+
+<h3>@Model.Nombre</h3>
+
+<div id="contenedor-resultados">
+    <partial name="_DetailsZapatillaPartial" model="Model" view-data="ViewData" />
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(document).on("click", ".ajax-page-link", function (e) {
+                e.preventDefault();
+
+                const url = $(this).attr("href");
+
+                $.get(url, function (htmlNuevo) {
+                    // Sustituimos lo de dentro del contenedor por el nuevo HTML que trae la Parcial
+                    $("#contenedor-resultados").html(htmlNuevo);
+                }).fail(function () {
+                    console.error("Hubo un problema al cargar la nueva página.");
+                });
+            });
+        });
+    </script>
+}

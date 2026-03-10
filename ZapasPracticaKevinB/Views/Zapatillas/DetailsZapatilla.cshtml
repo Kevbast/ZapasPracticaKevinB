@@ -1,0 +1,44 @@
+﻿@model Zapatilla
+
+<h1 style="color:blueviolet">Detalles de la Zapatilla</h1>
+
+<div>
+    <h4>Zapatilla</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IdProducto)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Precio)
+        </dd>
+    </dl>
+</div>
+
+<div id="contenedor-resultados">
+    <partial name="_DetailsZapatillaPartial" model="Model" view-data="ViewData" />
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(document).on("click", ".ajax-page-link", function (e) {
+                e.preventDefault();
+
+                const url = $(this).attr("href");
+
+                $.get(url, function (htmlNuevo) {
+                    $("#contenedor-resultados").html(htmlNuevo);
+                }).fail(function () {
+                    console.error("Hubo un problema al cargar la nueva página.");
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,25 @@
+﻿@model List<Zapatilla>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        ZAPATILLAS
+                    </a>
+                    <ul class="dropdown-menu">
+                        @foreach (Zapatilla zapa in Model)
+                        {
+                            <li>
+                                <a class="dropdown-item" asp-controller="Zapatillas" asp-action="DetailsZapatilla" asp-route-idproducto="@zapa.IdProducto">
+                                    @zapa.Nombre
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
